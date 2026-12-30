@@ -1,0 +1,4 @@
+event_id,settlement_id,payment_id,settled_amount_cents,settlement_ts,currency
+EVT-S016,SET-016,PAY-016,67900,2026-01-08T10:00:00Z,USD
+EVT-S017,SET-017,PAY-017,4850,2026-01-07T10:00:00Z,USD
+EVT-S018,SET-018,PAY-018,11640,2026-01-09T10:00:00Z,USD

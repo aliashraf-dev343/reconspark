@@ -1,0 +1,12 @@
+dataset,batch_id,event_key,reason_code,record_count
+orders,batch_001,ORD-804,INVALID_CURRENCY,1
+payments,batch_001,EVT-P801,MISSING_ORDER_ID,1
+payments,batch_001,EVT-P802,INVALID_AMOUNT,1
+payments,batch_001,EVT-P803,INVALID_AMOUNT,1
+payments,batch_001,EVT-P805,INVALID_TIMESTAMP,1
+payments,batch_001,EVT-P806,CONFLICTING_EVENT_ID,2
+payments,batch_001,EVT-R807,INVALID_REFUND_REFERENCE,1
+payments,batch_001,EVT-P808A,CONFLICTING_PAYMENT_ID,1
+payments,batch_001,EVT-P808B,CONFLICTING_PAYMENT_ID,1
+payments,batch_001,EVT-P809,INVALID_SCHEMA,1
+settlements,batch_001,EVT-S810,INVALID_SCHEMA,1

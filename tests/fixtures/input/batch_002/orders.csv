@@ -1,0 +1,2 @@
+order_id,customer_id,order_ts,expected_amount_cents,currency
+ORD-901,C901,2026-01-06T12:55:00Z,5500,USD

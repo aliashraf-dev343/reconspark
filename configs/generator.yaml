@@ -1,0 +1,24 @@
+# Synthetic data settings. The rates are illustrative and do not describe real failure rates.
+min_amount_cents: 500
+max_amount_cents: 200000
+
+# Applied to each order independently of its scenario.
+duplicate_event_rate: 0.02
+invalid_record_rate: 0.01
+
+# Each order follows one scenario. Orders outside these rates are paid and settled normally.
+scenario_rates:
+  missing_payment: 0.01
+  partial_payment: 0.01
+  overpayment: 0.005
+  duplicate_charge: 0.005
+  split_payment: 0.02
+  late_payment: 0.01
+  orphan_payment: 0.005
+  refund: 0.03
+  excess_refund: 0.002
+  missing_settlement: 0.01
+  settlement_mismatch: 0.01
+  late_settlement: 0.01
+  split_settlement: 0.02
+  orphan_settlement: 0.003

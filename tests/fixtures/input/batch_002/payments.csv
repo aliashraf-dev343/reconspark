@@ -1,0 +1,4 @@
+event_id,payment_id,order_id,provider,event_type,amount_cents,fee_cents,event_ts,original_payment_id,currency
+EVT-P001,PAY-001,ORD-001,Stripe,capture,50000,1480,2026-01-05T10:01:00Z,,USD
+EVT-P016,PAY-016,ORD-016,Stripe,capture,70000,2100,2026-01-07T10:00:00Z,,USD
+EVT-P018,PAY-018,ORD-018,Adyen,capture,12000,360,2026-01-08T09:30:00Z,,USD

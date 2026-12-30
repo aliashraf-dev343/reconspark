@@ -1,0 +1,11 @@
+# Synthetic example values. They do not represent real provider terms.
+rule_version: "1.0.0"
+currency: USD
+payment_grace_period_hours: 24
+providers:
+  - provider: Stripe
+    settlement_sla_hours: 48
+  - provider: PayPal
+    settlement_sla_hours: 72
+  - provider: Adyen
+    settlement_sla_hours: 48

@@ -1,0 +1,3 @@
+record_id,missing_parent_id,amount_cents,status
+PAY-902,ORD-902,7500,ORPHAN_PAYMENT
+SET-903,PAY-903,4200,ORPHAN_SETTLEMENT

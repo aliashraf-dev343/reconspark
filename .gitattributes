@@ -1,0 +1,5 @@
+# Source files are hashed during ingestion, so line endings must not depend on the platform.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.parquet binary

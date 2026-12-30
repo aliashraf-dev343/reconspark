@@ -1,0 +1,7 @@
+# Machine-dependent settings. Settings that affect results (timezone, ANSI mode)
+# are fixed in reconspark.utils.spark_session and cannot be changed here.
+app_name: ReconSpark
+master: local[4]
+driver_memory: 2g
+shuffle_partitions: 8
+ui_enabled: true
