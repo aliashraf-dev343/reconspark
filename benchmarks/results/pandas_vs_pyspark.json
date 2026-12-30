@@ -1,0 +1,103 @@
+{
+  "benchmark": "pandas_vs_pyspark",
+  "measured_at": "2026-12-30T15:38:35+00:00",
+  "synthetic_data": true,
+  "repeats": 3,
+  "environment": {
+    "operating_system": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_processors": 8,
+    "python": "3.11.9",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "pyspark": "3.5.10",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "spark_master": "local[4]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 8
+  },
+  "results": {
+    "spark_startup_s": 9.21,
+    "1000": {
+      "pandas": {
+        "median_s": 0.016,
+        "runs_s": [
+          0.016,
+          0.016,
+          0.017
+        ],
+        "peak_memory_mb": 104.5
+      },
+      "pyspark": {
+        "median_s": 1.08,
+        "runs_s": [
+          1.264,
+          1.08,
+          0.982
+        ],
+        "first_run_s": 4.09
+      },
+      "statuses": {
+        "PARTIAL_PAYMENT": 10,
+        "OVERPAYMENT": 10,
+        "MATCHED": 961,
+        "MISSING_PAYMENT": 9,
+        "PENDING_PAYMENT": 7
+      }
+    },
+    "100000": {
+      "pandas": {
+        "median_s": 0.28,
+        "runs_s": [
+          0.28,
+          0.356,
+          0.242
+        ],
+        "peak_memory_mb": 259.6
+      },
+      "pyspark": {
+        "median_s": 1.297,
+        "runs_s": [
+          1.297,
+          1.287,
+          1.322
+        ],
+        "first_run_s": 1.656
+      },
+      "statuses": {
+        "PARTIAL_PAYMENT": 905,
+        "PENDING_PAYMENT": 399,
+        "OVERPAYMENT": 965,
+        "MATCHED": 96180,
+        "MISSING_PAYMENT": 1047
+      }
+    },
+    "1000000": {
+      "pandas": {
+        "median_s": 3.038,
+        "runs_s": [
+          3.038,
+          2.844,
+          3.057
+        ],
+        "peak_memory_mb": 856.8
+      },
+      "pyspark": {
+        "median_s": 2.037,
+        "runs_s": [
+          2.069,
+          2.037,
+          1.864
+        ],
+        "first_run_s": 2.442
+      },
+      "statuses": {
+        "PARTIAL_PAYMENT": 9013,
+        "PENDING_PAYMENT": 4104,
+        "OVERPAYMENT": 10027,
+        "MATCHED": 961796,
+        "MISSING_PAYMENT": 10015
+      }
+    }
+  }
+}

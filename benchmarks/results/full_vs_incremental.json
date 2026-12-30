@@ -1,0 +1,45 @@
+{
+  "benchmark": "full_vs_incremental",
+  "measured_at": "2026-12-30T15:48:30+00:00",
+  "synthetic_data": true,
+  "repeats": 3,
+  "environment": {
+    "operating_system": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_processors": 8,
+    "python": "3.11.9",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "pyspark": "3.5.10",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "spark_master": "local[4]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 8
+  },
+  "results": {
+    "full": {
+      "median_s": 16.584,
+      "runs_s": [
+        17.324,
+        16.072,
+        16.584
+      ]
+    },
+    "incremental": {
+      "median_s": 25.264,
+      "runs_s": [
+        28.009,
+        25.264,
+        23.859
+      ]
+    },
+    "recalculated": {
+      "orders": 10863,
+      "payment_families": 21554
+    },
+    "rows": {
+      "order_reconciliation": 99496,
+      "settlement_reconciliation": 103916
+    }
+  }
+}

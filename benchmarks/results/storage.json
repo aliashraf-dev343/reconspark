@@ -1,0 +1,151 @@
+{
+  "benchmark": "storage",
+  "measured_at": "2026-12-30T15:39:54+00:00",
+  "synthetic_data": true,
+  "repeats": 3,
+  "environment": {
+    "operating_system": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "logical_processors": 8,
+    "python": "3.11.9",
+    "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+    "pyspark": "3.5.10",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "spark_master": "local[4]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 8
+  },
+  "results": {
+    "rows": 1040546,
+    "size_bytes": {
+      "csv": 172944908,
+      "parquet": 31355766,
+      "partitioned": 33147364
+    },
+    "formats": {
+      "read_all_columns": {
+        "csv": {
+          "median_s": 3.004,
+          "runs_s": [
+            3.442,
+            2.951,
+            3.004
+          ],
+          "input_bytes": 174296100
+        },
+        "parquet": {
+          "median_s": 0.474,
+          "runs_s": [
+            0.474,
+            0.686,
+            0.419
+          ],
+          "input_bytes": 31619178
+        }
+      },
+      "sum_one_column": {
+        "csv": {
+          "median_s": 0.84,
+          "runs_s": [
+            0.729,
+            0.84,
+            0.902
+          ],
+          "input_bytes": 174296100
+        },
+        "parquet": {
+          "median_s": 0.124,
+          "runs_s": [
+            0.124,
+            0.119,
+            0.136
+          ],
+          "input_bytes": 5077868
+        }
+      },
+      "filter_rare_amounts": {
+        "csv": {
+          "median_s": 0.893,
+          "runs_s": [
+            0.901,
+            0.893,
+            0.838
+          ],
+          "input_bytes": 174296100
+        },
+        "parquet": {
+          "median_s": 0.172,
+          "runs_s": [
+            0.172,
+            0.158,
+            0.175
+          ],
+          "input_bytes": 5131780
+        }
+      }
+    },
+    "partitioning": {
+      "all_dates": {
+        "parquet": {
+          "median_s": 0.136,
+          "runs_s": [
+            0.118,
+            0.136,
+            0.138
+          ],
+          "input_bytes": 5077868
+        },
+        "partitioned": {
+          "median_s": 0.181,
+          "runs_s": [
+            0.181,
+            0.167,
+            0.213
+          ],
+          "input_bytes": 5401340
+        }
+      },
+      "one_date": {
+        "parquet": {
+          "median_s": 0.141,
+          "runs_s": [
+            0.141,
+            0.137,
+            0.15
+          ],
+          "input_bytes": 5940050
+        },
+        "partitioned": {
+          "median_s": 0.1,
+          "runs_s": [
+            0.097,
+            0.1,
+            0.106
+          ],
+          "input_bytes": 540176
+        }
+      },
+      "three_dates": {
+        "parquet": {
+          "median_s": 0.188,
+          "runs_s": [
+            0.188,
+            0.14,
+            0.191
+          ],
+          "input_bytes": 5940050
+        },
+        "partitioned": {
+          "median_s": 0.102,
+          "runs_s": [
+            0.102,
+            0.109,
+            0.092
+          ],
+          "input_bytes": 1620402
+        }
+      }
+    }
+  }
+}

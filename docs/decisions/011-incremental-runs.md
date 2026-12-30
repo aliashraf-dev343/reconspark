@@ -52,7 +52,11 @@ deliberately.
 ## Tradeoffs and limitations
 
 - The history is still read, and every run writes a complete copy of the results. The mode saves
-  joins and aggregations, not input and output. Whether it is faster depends on the data volume.
+  joins and aggregations, not input and output.
+- In the benchmark with 100,000 orders, the incremental run took 25.3 s and the full run 16.6 s,
+  although only 11% of the orders were recalculated. Finding the affected results and combining them
+  with the previous ones cost more than it saved. Larger volumes have not been measured, so a full
+  run is the better default at this size.
 - A changed calculation in the code is not detected. A full run is needed after such a change.
 - The previous Silver run must be kept, because an incremental run compares with it.
 - A lock left behind by a terminated run must be deleted manually. Removing it automatically could
