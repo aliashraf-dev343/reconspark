@@ -96,6 +96,7 @@ batch and file, and the identifiers of the records they were compared with.
 | `orphan_settlements` | One settlement allocation | Settlements whose payment is unknown |
 | `daily_metrics` | One UTC date | Counts, amounts, exposure and reconciliation rates |
 | `provider_metrics` | One provider | Counts, amounts, exposure and reconciliation rate |
+| `status_metrics` | One reconciliation, date, provider and status | Counts, amounts and exposure for filtered views; the provider of orders is null |
 
 ## Run descriptions
 

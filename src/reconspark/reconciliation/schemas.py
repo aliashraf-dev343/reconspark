@@ -147,6 +147,26 @@ DAILY_METRICS_SCHEMA = StructType(
     ]
 )
 
+STATUS_METRICS_SCHEMA = StructType(
+    [
+        *_fields(StringType(), "reconciliation"),
+        *_fields(DateType(), "metric_date"),
+        # Orders have no provider.
+        *_fields(StringType(), "provider", nullable=True),
+        *_fields(StringType(), "status"),
+        *_fields(
+            LongType(),
+            "record_count",
+            "captured_amount_cents",
+            "refunded_amount_cents",
+            "expected_cents",
+            "actual_cents",
+            "absolute_exposure_cents",
+        ),
+        *_RUN,
+    ]
+)
+
 PROVIDER_METRICS_SCHEMA = StructType(
     [
         *_fields(StringType(), "provider"),

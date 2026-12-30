@@ -95,6 +95,30 @@ def test_metrics_match_a_manual_calculation(spark, fixture_gold):
     }.items() <= providers["PayPal"].asDict().items()
 
 
+def test_status_metrics_agree_with_the_other_metrics(spark, fixture_gold):
+    gold = fixture_gold["as_of_2026-01-10"]
+    rows = [row.asDict() for row in read_gold(spark, gold, "status_metrics").collect()]
+
+    def total(measure, **filters):
+        return sum(
+            row[measure] for row in rows if all(row[key] == value for key, value in filters.items())
+        )
+
+    # The amounts were calculated by hand for the test above.
+    day = {"reconciliation": "order", "metric_date": date(2026, 1, 5), "provider": None}
+    assert total("record_count", **day) == 12
+    assert total("record_count", status="MATCHED", **day) == 8
+    assert total("expected_cents", **day) == 412000
+    assert total("actual_cents", **day) == 419000
+    assert total("absolute_exposure_cents", **day) == 57000
+    paypal = {"reconciliation": "settlement", "provider": "PayPal"}
+    assert total("record_count", **paypal) == 3
+    assert total("captured_amount_cents", **paypal) == 38500
+    assert total("expected_cents", **paypal) == 37345
+    assert total("actual_cents", **paypal) == 19885
+    assert total("absolute_exposure_cents", status="PENDING_SETTLEMENT", **paypal) == 17460
+
+
 def test_events_after_the_as_of_time_are_left_out_and_counted(spark, fixture_silver, tmp_path):
     as_of = datetime(2026, 1, 9, 7, 30, tzinfo=UTC)
     snapshot = build_gold(spark, fixture_silver, tmp_path, RULES, "run_1", as_of)

@@ -9,7 +9,7 @@ from pyspark.sql import functions as F  # noqa: N812
 
 from reconspark.pipelines.silver import read_silver
 from reconspark.reconciliation.incremental import find_affected_keys, reconcile_affected
-from reconspark.reconciliation.metrics import daily_metrics, provider_metrics
+from reconspark.reconciliation.metrics import daily_metrics, provider_metrics, status_metrics
 from reconspark.reconciliation.orders import find_orphan_payments, reconcile_orders
 from reconspark.reconciliation.schemas import (
     DAILY_METRICS_SCHEMA,
@@ -18,6 +18,7 @@ from reconspark.reconciliation.schemas import (
     ORPHAN_SETTLEMENTS_SCHEMA,
     PROVIDER_METRICS_SCHEMA,
     SETTLEMENT_RECONCILIATION_SCHEMA,
+    STATUS_METRICS_SCHEMA,
 )
 from reconspark.reconciliation.settlements import find_orphan_settlements, reconcile_settlements
 from reconspark.storage.snapshots import (
@@ -42,6 +43,13 @@ GOLD_CONTRACTS = {
     "orphan_settlements": (ORPHAN_SETTLEMENTS_SCHEMA, "event_id"),
     "daily_metrics": (DAILY_METRICS_SCHEMA, "metric_date"),
     "provider_metrics": (PROVIDER_METRICS_SCHEMA, "provider"),
+    "status_metrics": (
+        STATUS_METRICS_SCHEMA,
+        "reconciliation",
+        "metric_date",
+        "provider",
+        "status",
+    ),
 }
 
 _DETAIL_DATASETS = (
@@ -129,7 +137,7 @@ def read_gold(
     snapshot = load_snapshot(gold, run_id) if run_id else current_snapshot(gold)
     if snapshot is None:
         raise SnapshotError(f"Nothing has been published in {gold}")
-    schema, _ = GOLD_CONTRACTS[dataset]
+    schema, *_ = GOLD_CONTRACTS[dataset]
     path = run_directory(gold, snapshot.run_id) / dataset
     return spark.read.schema(schema).parquet(str(path))
 
@@ -188,7 +196,7 @@ def _write_results(
     directory = create_run_directory(gold, run_id)
 
     def store(name: str, records: DataFrame) -> DataFrame:
-        schema, unique_key = GOLD_CONTRACTS[name]
+        schema, *unique_key = GOLD_CONTRACTS[name]
         path = str(directory / name)
         records.withColumns(
             {
@@ -198,7 +206,7 @@ def _write_results(
             }
         ).select(*schema.names).write.parquet(path)
         stored = spark.read.parquet(path)
-        check_contract(stored, name, schema, unique_key)
+        check_contract(stored, name, schema, *unique_key)
         return stored
 
     stored = {name: store(name, details[name]) for name in _DETAIL_DATASETS}
@@ -206,6 +214,9 @@ def _write_results(
     metrics = {
         "daily_metrics": daily_metrics(*stored.values()),
         "provider_metrics": provider_metrics(stored["settlement_reconciliation"]),
+        "status_metrics": status_metrics(
+            stored["order_reconciliation"], stored["settlement_reconciliation"]
+        ),
     }
     return stored | {name: store(name, records) for name, records in metrics.items()}
 

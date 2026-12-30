@@ -69,6 +69,45 @@ def provider_metrics(settlements: DataFrame) -> DataFrame:
     )
 
 
+def status_metrics(orders: DataFrame, settlements: DataFrame) -> DataFrame:
+    """Aggregate both reconciliations by date, provider and status.
+
+    The result is small and additive, so readers can filter and combine it
+    without access to the individual records.
+    """
+    is_refund = F.col("event_type") == "refund"
+    amount = F.abs("signed_amount_cents")
+    order_rows = orders.select(
+        F.lit("order").alias("reconciliation"),
+        F.col("order_date").alias("metric_date"),
+        F.lit(None).cast("string").alias("provider"),
+        "status",
+        "captured_amount_cents",
+        "refunded_amount_cents",
+        F.col("expected_amount_cents").alias("expected_cents"),
+        F.col("captured_amount_cents").alias("actual_cents"),
+        "absolute_exposure_cents",
+    )
+    settlement_rows = settlements.select(
+        F.lit("settlement").alias("reconciliation"),
+        F.col("payment_date").alias("metric_date"),
+        "provider",
+        "status",
+        F.when(is_refund, 0).otherwise(amount).alias("captured_amount_cents"),
+        F.when(is_refund, amount).otherwise(0).alias("refunded_amount_cents"),
+        F.col("expected_settlement_cents").alias("expected_cents"),
+        F.col("actual_settlement_cents").alias("actual_cents"),
+        "absolute_exposure_cents",
+    )
+    keys = ["reconciliation", "metric_date", "provider", "status"]
+    rows = order_rows.unionByName(settlement_rows)
+    measures = [name for name in rows.columns if name not in keys]
+    return rows.groupBy(*keys).agg(
+        F.count(F.lit(1)).alias("record_count"),
+        *[F.sum(name).alias(name) for name in measures],
+    )
+
+
 def _order_measures() -> list[Column]:
     matched = F.col("status") == OrderStatus.MATCHED.value
     pending = F.col("status") == OrderStatus.PENDING_PAYMENT.value
