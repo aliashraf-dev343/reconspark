@@ -117,7 +117,8 @@ EVT-S001,SET-001,PAY-001,48520,2026-01-06T10:00:00Z,USD
    ```
 
 Linux needs Java 17 and Python 3.11 but not the Hadoop files. The `Makefile` contains the commands
-for Linux and macOS, starting with `make setup`. Installation on Linux has not been tested yet.
+for Linux and macOS, starting with `make setup`. The CI workflow installs the package and runs the
+tests on Ubuntu. The `Makefile` itself and macOS have not been tested.
 
 ## Usage
 
@@ -236,7 +237,8 @@ Unknown keys and invalid values are rejected when the files are loaded.
 - One writer at a time is supported, and storage must be a local disk.
 - Every run stores a complete copy of its results, and old runs are deleted manually.
 - Exposure is an unresolved difference and not a confirmed loss.
-- The Docker image and the CI workflow have not been run yet.
+- The CI workflow builds the Docker image and runs the pipeline in it with 200 orders. The dashboard
+  has not been tested in the container.
 
 ## Possible extensions
 
